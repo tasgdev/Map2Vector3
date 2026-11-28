@@ -4,6 +4,12 @@ providers = ["node"]
 NIXPACKS_NODE_VERSION = "24"
 NEXT_TELEMETRY_DISABLED = "1"
 
+[phases.setup]
+# Use the Node 24 snapshot selected by current Nixpacks, even on older hosts.
+nixpkgsArchive = "23f9169c4ccce521379e602cc82ed873a1f1b52b"
+nixPkgs = ["nodejs_24"]
+nixOverlays = []
+
 [phases.install]
 cmds = ["npm install --global corepack@latest", "corepack enable", "pnpm install --frozen-lockfile"]
 
