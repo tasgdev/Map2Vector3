@@ -1,4 +1,4 @@
-export const SCALE = "0.00018674136";
+export const SCALE = "0.00018674136321195144725";
 
 /** Decimal arithmetic keeps the supplied conversion factor exact. */
 export function convertCoordinate(input: string): string | null {

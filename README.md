@@ -1,6 +1,6 @@
 # Map2Vector3
 
-A browser-local ER:LC map coordinate converter. Each LocationX / LocationZ value is multiplied by **0.00018674136**, using exact decimal arithmetic. Outputs are X and Z components; no Y value is inferred.
+A browser-local ER:LC map coordinate converter. Each LocationX / LocationZ value is multiplied by **0.00018674136321195144725**, using exact decimal arithmetic. Outputs are X and Z components; no Y value is inferred.
 
 ## Development
 
