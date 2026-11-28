@@ -16,7 +16,6 @@ function CopyAction({ value, label }: CopyActionProps) {
     };
   }, []);
 
-
   async function copy() {
     if (value === null) return;
     try {
@@ -40,14 +39,25 @@ function CopyAction({ value, label }: CopyActionProps) {
         {state === "copied" ? <Check size={16} /> : <Copy size={16} />}
         <span>{state === "copied" ? "Copied" : "Copy"}</span>
       </button>
-      <span className={state === "error" ? "copy-error" : "sr-only"} role="status">
-        {state === "error" ? "Copy unavailable. Select the text to copy manually." : state === "copied" ? `${label}: copied to clipboard.` : ""}
+      <span
+        className={state === "error" ? "copy-error" : "sr-only"}
+        role="status"
+      >
+        {state === "error"
+          ? "Copy unavailable. Select the text to copy manually."
+          : state === "copied"
+            ? `${label}: copied to clipboard.`
+            : ""}
       </span>
     </div>
   );
 }
 
-function Command({ name, value, placeholder }: {
+function Command({
+  name,
+  value,
+  placeholder,
+}: {
   name: string;
   value: string | null;
   placeholder: string;
@@ -70,7 +80,8 @@ export function Converter() {
   const convertedZ = convertCoordinate(z);
   const ready = convertedX !== null && convertedZ !== null;
   const coordinates = ready ? `${convertedX}, ${convertedZ}` : null;
-  const invalid = (x !== "" && convertedX === null) || (z !== "" && convertedZ === null);
+  const invalid =
+    (x !== "" && convertedX === null) || (z !== "" && convertedZ === null);
   const playerReady = validPlayer(player);
   const inputClasses = {
     label: "input-label",
@@ -110,11 +121,21 @@ export function Converter() {
           aria-describedby={invalid ? "coordinate-error" : undefined}
         />
       </div>
-      {invalid && <p id="coordinate-error" className="error" role="alert">Enter numbers without commas.</p>}
+      {invalid && (
+        <p id="coordinate-error" className="error" role="alert">
+          Enter numbers without commas.
+        </p>
+      )}
       <div className="result">
-        <span className="result-label">Vector3 <span>X / Z</span></span>
-        <output htmlFor="location-x location-z">{coordinates ?? "—, —"}</output>
-        <CopyAction key={coordinates} value={coordinates} label="Copy X and Z coordinates" />
+        <span className="result-label">
+          Vector3 <span>X / Z</span>
+        </span>
+        <output htmlFor="location-x location-z">{coordinates ?? "-, -"}</output>
+        <CopyAction
+          key={coordinates}
+          value={coordinates}
+          label="Copy X and Z coordinates"
+        />
       </div>
       <div className="commands">
         <Command
@@ -136,10 +157,18 @@ export function Converter() {
           aria-invalid={!!player && !playerReady}
           aria-describedby={player && !playerReady ? "player-error" : undefined}
         />
-        {player && !playerReady && <p id="player-error" className="error" role="alert">Use letters, numbers, or underscores.</p>}
+        {player && !playerReady && (
+          <p id="player-error" className="error" role="alert">
+            Use letters, numbers, or underscores.
+          </p>
+        )}
         <Command
           name=":tpc"
-          value={coordinates !== null && playerReady ? `:tpc ${player.trim()} ${coordinates}` : null}
+          value={
+            coordinates !== null && playerReady
+              ? `:tpc ${player.trim()} ${coordinates}`
+              : null
+          }
           placeholder=":tpc Player X, Z"
         />
       </div>
