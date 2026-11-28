@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Map2Vector3
 
-## Getting Started
+A browser-local ER:LC map coordinate converter. Each LocationX / LocationZ value is multiplied by **0.00018674136**, using exact decimal arithmetic. Outputs are X and Z components; no Y value is inferred.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Requires Node.js 24 and pnpm (version pinned in package.json).
+
+```sh
+corepack enable
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Enter map coordinates, optionally enter a player username, and copy the coordinates or either teleport command:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+:toc X, Z
+:tpc Player X, Z
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Blank or invalid coordinates disable copying. Inputs accept signed decimals up to 40 characters. The player field accepts letters, numbers, and underscores, up to 20 characters.
 
-## Learn More
+## Production / Nixpacks
 
-To learn more about Next.js, take a look at the following resources:
+Point your deployment at this repository and select Nixpacks. The included `nixpacks.toml` installs the locked dependencies, builds Next.js, and serves on `0.0.0.0:$PORT` (default 3000). No secrets, database, or external API are required. Configure your domain with HTTPS for clipboard access.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sh
+pnpm lint
+pnpm test
+pnpm exec tsc --noEmit
+pnpm build
+pnpm start --hostname 0.0.0.0
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The conversion happens locally; coordinate inputs are not sent to a server or persisted. This independent tool is not affiliated with ER:LC or Roblox.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The input component and shared helpers are sourced from [beUI](https://beui.dev/components/motion/input). Interaction styling respects reduced motion; numeric outputs update immediately.

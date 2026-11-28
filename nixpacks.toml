@@ -1,0 +1,14 @@
+providers = ["node"]
+
+[variables]
+NIXPACKS_NODE_VERSION = "24"
+NEXT_TELEMETRY_DISABLED = "1"
+
+[phases.install]
+cmds = ["npm install --global corepack@latest", "corepack enable", "pnpm install --frozen-lockfile"]
+
+[phases.build]
+cmds = ["pnpm build"]
+
+[start]
+cmd = "pnpm start --hostname 0.0.0.0 --port ${PORT:-3000}"
